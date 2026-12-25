@@ -16,8 +16,6 @@ import pandas as pd
 import plotly.graph_objects as go
 from dash import Input, Output, State, ctx, dcc, html
 from plotly.subplots import make_subplots
-from sklearn.decomposition import PCA
-from sklearn.preprocessing import StandardScaler
 
 from .. import data_access as da
 from ..components import tab_callback, chart_card, data_note, tab_intro
@@ -107,6 +105,9 @@ def pca_map(f: dict) -> tuple[pd.DataFrame, pd.DataFrame, list[float]]:
     feats = feature_list(f)
     if len(p) < 3:
         return pd.DataFrame(), pd.DataFrame(), []
+    # imported here: on the static site scikit-learn is loaded after the first charts (web/worker.js)
+    from sklearn.decomposition import PCA
+    from sklearn.preprocessing import StandardScaler
     z = StandardScaler().fit_transform(p[feats])
     pca = PCA(n_components=2).fit(z)
     comps = pca.components_.copy()

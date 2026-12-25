@@ -1,5 +1,5 @@
 """Page frame: header, left icon rail (tabs), floating filter button + slide-in filter panel, About modal, footer."""
-from dash import dcc, html
+from dash import dcc, get_asset_url, html
 import dash_bootstrap_components as dbc
 
 from . import data_access as da
@@ -37,7 +37,7 @@ def _year_marks() -> dict:
 
 def icon(name: str, cls: str = "nav-icon") -> html.Span:
     """A line icon from assets/icons used as a CSS mask, so it takes the text colour."""
-    url = f"url(/assets/icons/{name}.svg)"
+    url = f"url({get_asset_url(f'icons/{name}.svg')})"
     return html.Span(className=cls, style={"maskImage": url, "WebkitMaskImage": url})
 
 

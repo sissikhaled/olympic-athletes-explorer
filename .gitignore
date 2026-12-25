@@ -18,3 +18,6 @@ data/raw/**
 
 # Course material (assignment brief, grading checklist, defense script): kept locally, not published
 course/
+
+# Static export for GitHub Pages (built by scripts/build_static_site.py)
+_site/

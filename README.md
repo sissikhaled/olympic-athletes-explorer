@@ -1,5 +1,8 @@
 # Olympic Athletes Explorer: 126 Years of Olympic History
 
+**Available here: https://sissikhaled.github.io/olympic-athletes-explorer/**
+(runs entirely in your browser; the first load can take up to a minute)
+
 An interactive dashboard for exploring athlete-level Olympic results from **Athens 1896 to Beijing 2022**:
 150,588 athletes, 53 Games, 230 teams, combined with World Bank population and GDP. Built with
 **Plotly + Dash** as a university data-visualization project.
@@ -113,6 +116,13 @@ The suite covers the cleaning rules, every chart builder, linked-view logic, and
 17 awkward filter combinations (single Games, war years, one tiny country, …), checking that nothing fails and
 that empty charts explain why.
 
+## Online version (GitHub Pages)
+
+GitHub Pages only serves files, so the online version runs the same Dash callbacks in the visitor's browser with
+[Pyodide](https://pyodide.org) (Python compiled to WebAssembly). `scripts/build_static_site.py` exports the page and
+bundles the app; `.github/workflows/pages.yml` runs it and publishes the result on every push to `main`. Pyodide ships
+its own versions of pandas, PyArrow and scikit-learn, slightly older than the pinned ones.
+
 ## Project structure
 
 ```
@@ -124,7 +134,8 @@ that empty charts explain why.
 │   ├── raw/               downloaded data (not in git)
 │   ├── reference/         hand-made lookup tables: NOC → ISO3, map placement of historic teams
 │   └── processed/         cleaned parquet tables used by the app (+ step log, validation report)
-├── scripts/               fetch_worldbank · prepare_data · build_noc_mapping · profile_* · benchmark
+├── scripts/               fetch_worldbank · prepare_data · build_noc_mapping · profile_* · benchmark · build_static_site
+├── web/                   browser runtime of the online version (Pyodide worker)
 ├── src/olympics/          load · clean · features · aggregate (the data pipeline)
 ├── dashboard/
 │   ├── theme.py           validated colours, Plotly template, empty-state figure
